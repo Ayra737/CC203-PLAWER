@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora Bliss Flower Shop - Beautiful Flowers for Every Occasion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Homepage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>🌸 Flora Bliss Flower Shop</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('loginpage') }}">Log In</a>
+        </div>
+    </div>
+
+    <div class="banner">
+        <h1>Flora Bliss Flower Shop</h1>
+        <p class="banner-subtitle">Beautiful flowers for every occasion. Spread joy and happiness with our fresh blooms.</p>
+        <a href="{{ url_for('registerpage') }}" class="btn btn-primary">Create Free Account</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" style="max-width:800px;margin:20px auto;padding:12px 16px;border-radius:8px;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="features-section">
+        <h2>Why choose Flora Bliss Flower Shop?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌸</div>
+                <h3>Fresh Flowers</h3>
+                <p>Handpicked fresh flowers delivered daily. We source the finest blooms for your special moments.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Easy Ordering</h3>
+                <p>Order beautiful arrangements quickly with customer information and delivery preferences.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Real-time Reports</h3>
+                <p>View order statistics, revenue reports, and product analytics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Search & Filter</h3>
+                <p>Find products by category, price, or availability quickly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Processing</h3>
+                <p>Instant order confirmations with unique reference numbers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Reliable</h3>
+                <p>Your data is protected with secure authentication and local database storage.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <h2>Simple 4-step ordering process</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Register for a free account to start managing products and orders.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Products</h3>
+                <p>Create product listings with all necessary details like name, category, price, and stock.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Place Orders</h3>
+                <p>Customers can place orders with delivery details and receive confirmation.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Track & Report</h3>
+                <p>Monitor orders, revenue, and product statistics through comprehensive reports.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: 0;">
+        <h2 style="color: white;">Traditional vs Digital Ordering</h2>
+        <div class="features-grid">
+            <div class="feature-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                <div class="feature-icon">📞</div>
+                <h3>Before: Phone Calls</h3>
+                <p>Manual ordering through phone calls, paper records, and hard-to-track inventory.</p>
+            </div>
+            <div class="feature-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                <div class="feature-icon">💻</div>
+                <h3>Now: Digital Platform</h3>
+                <p>Automated ordering system with instant confirmations, real-time stock tracking, and detailed reports.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Flora Bliss Flower Shop. All rights reserved.</p>
+            <div class="office">
+                <h3>About</h3>
+                <p>Spreading joy and happiness with beautiful fresh flowers for every occasion.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
